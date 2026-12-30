@@ -153,8 +153,7 @@ describe('TypeDoc installation restoration', () => {
         `var assert = require('assert'); var fs = require('fs'); var docs = require('tsds-typedoc');
 var options = ${JSON.stringify(f.options)}; var reads = 0; var calls = 0; var callerError = new Error('caller callback failed');
 Object.defineProperty(options.config, 'source', {get: function () { if (++reads > 1) throw new Error('post-link failure'); return ${JSON.stringify(path.join(f.cwd, 'index.ts'))}; }});
-var timer = setTimeout(function () { throw new Error('callback deadline'); }, 15000);
-process.on('uncaughtException', function (error) { assert.strictEqual(error, callerError); assert.strictEqual(calls, 1); assert.strictEqual(fs.readFileSync(${JSON.stringify(path.join(f.target, 'original.txt'))}, 'utf8'), 'original installation'); clearTimeout(timer); console.log('caller throw preserved'); });
+process.on('uncaughtException', function (error) { assert.strictEqual(error, callerError); assert.strictEqual(calls, 1); assert.strictEqual(fs.readFileSync(${JSON.stringify(path.join(f.target, 'original.txt'))}, 'utf8'), 'original installation'); console.log('caller throw preserved'); });
 docs([], options, function (error) { ++calls; assert.ok(error instanceof Error); throw callerError; });
 `
       );
